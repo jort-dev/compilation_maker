@@ -1,0 +1,19 @@
+{
+  "name": "compilation-maker",
+  "version": "1.0.0",
+  "description": "Compilation Maker: beat-synced photo/video compilations, offline, single HTML file",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "mediabunny": "^1.66.8"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true,
+  "type": "module"
+}

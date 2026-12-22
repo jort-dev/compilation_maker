@@ -1,0 +1,49 @@
+# Publishes the built single-file app (dist/compilation_maker.html) to GitHub Pages on every push to main.
+# No build step here: the committed dist/compilation_maker.html is the deliverable (run `npm run build` before committing).
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site
+        run: |
+          mkdir site
+          cp dist/compilation_maker.html favicon.svg site/
+          cat > site/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <title>Compilation Maker</title>
+          <meta http-equiv="refresh" content="0; url=compilation_maker.html">
+          <link rel="icon" type="image/svg+xml" href="favicon.svg">
+          <script>location.replace('compilation_maker.html' + location.search + location.hash);</script>
+          </head>
+          <body><a href="compilation_maker.html">Open Compilation Maker</a></body>
+          </html>
+          HTML
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
